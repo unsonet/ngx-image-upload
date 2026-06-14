@@ -1,0 +1,67 @@
+<div
+  fileDrop
+  [accept]="supportedExtensions"
+  (fileOver)="onFileOver($event)"
+  (fileDrop)="onFileChange($event)"
+  [ngClass]="cssClass"
+  [ngClass]="{'img-ul-file-is-over': fileOver}"
+  [ngStyle]="style?.layout"
+  >
+  <div class="img-ul-file-upload img-ul-hr-inline-group">
+    @if (fileCounter != max) {
+      <label
+        class="img-ul-upload img-ul-button"
+        [ngStyle]="style?.selectButton"
+        [ngClass]="{'img-ul-disabled': disabled}">
+        <span [innerText]="buttonCaption"></span>
+        <input
+          type="file"
+          [disabled]="disabled"
+          [accept]="supportedExtensions"
+          [multiple]="max > 1"
+          (change)="onFileChange(input.files)"
+          #input>
+        </label>
+      }
+      @if (fileCounter > 0) {
+        <button
+          [disabled]="disabled"
+          class="img-ul-clear img-ul-button"
+          (click)="deleteAll()"
+          [ngStyle]="style?.clearButton"
+          [innerText]="clearButtonCaption">
+        </button>
+      }
+      <div class="img-ul-drag-box-msg" [innerText]="dropBoxMessage"></div>
+    </div>
+
+    @if (showFileTooLargeMessage) {
+      <p class="img-ul-file-too-large" [innerText]="fileTooLargeMessage"></p>
+    }
+
+    @if (preview) {
+      <div class="img-ul-container img-ul-hr-inline-group" [ngStyle]="style?.previewPanel">
+        @for (file of files; track file) {
+          <div
+            class="img-ul-image"
+            (click)="previewFileClicked(file)"
+            [ngStyle]="{'background-image': 'url('+ file.src +')'}"
+            >
+            @if (file.pending) {
+              <div class="img-ul-loading-overlay">
+                <div class="img-ul-spinning-circle"></div>
+              </div>
+            }
+            @if (!file.pending) {
+              <div
+                [ngClass]="{'img-ul-disabled': disabled}"
+                class="img-ul-x-mark"
+                (click)="deleteFile(file)">
+                <span class="img-ul-close"></span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>

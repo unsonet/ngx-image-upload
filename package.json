@@ -1,0 +1,29 @@
+{
+  "name": "@unsonet/ngx-image-upload",
+  "version": "0.1.0",
+  "description": "An angular component that uploads images using native browser upload or drag-n-drop.",
+  "originalPackage": "@aberezkin/@angular2-image-upload@1.0.0-rc.1",
+  "author": {
+    "name": "Arkadii Berezkin",
+    "url": "https://github.com/aberezkin"
+  },
+  "keywords": [
+    "image",
+    "upload",
+    "angular",
+    "ng",
+    "image",
+    "preview",
+    "file",
+    "upload",
+    "drag",
+    "drop",
+    "drag&drop"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=19.0.0 <22.0.0",
+    "@angular/core": ">=19.0.0 <22.0.0",
+    "rxjs": "7.8.2"
+  },
+  "sideEffects": false
+}
